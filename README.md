@@ -31,11 +31,14 @@ ticker = session.ticker()  # an official KiteTicker
 **Already using kiteconnect?** Only the login changes:
 
 ```python
-kite = KiteConnect(api_key=session.api_key, access_token=session.access_token)
+kite = KiteConnect(api_key=session.api_key, access_token=session.access_token, root=session.api_url)
 ticker = KiteTicker(session.api_key, session.access_token)
 ```
 
 You no longer need `generate_session`, an API secret or a redirect URL.
+
+`root` sends requests to `https://api-mobile.kite.trade`, the API kite-cli uses. `session.kite()` sets it for you. The
+live feed is `wss://ws.kite.trade` for both.
 
 [examples/quickstart.py](examples/quickstart.py) logs in, shows your cash and streams NIFTY 50. It places no orders.
 

@@ -16,8 +16,8 @@ from urllib.parse import quote
 
 import requests
 
-__version__ = "0.1.0"
-__all__ = ["API_KEY", "Challenge", "KiteLogin", "KiteLoginError", "Session", "login", "totp_now"]
+__version__ = "0.1.1"
+__all__ = ["API_KEY", "API_URL", "Challenge", "KiteLogin", "KiteLoginError", "Session", "login", "totp_now"]
 
 API_KEY = "kitecli"
 API_URL = "https://api-mobile.kite.trade"
@@ -64,11 +64,13 @@ class Session:
     user_name: str | None = None
     expires_at: datetime | None = None
     api_key: str = API_KEY
+    api_url: str = API_URL
 
     def kite(self, **options: Any) -> Any:
-        """An official `KiteConnect` client using this session. Options are passed on to it."""
+        """An official `KiteConnect` client using this session and kite-cli's API. Options are passed on to it."""
         from kiteconnect import KiteConnect
 
+        options.setdefault("root", self.api_url)
         return KiteConnect(api_key=self.api_key, access_token=self.access_token, **options)
 
     def ticker(self, **options: Any) -> Any:
@@ -146,6 +148,7 @@ class KiteLogin:
             access_token=token,
             user_name=data.get("user_name") or challenge.user_name,
             expires_at=_next_six_am(),
+            api_url=self.api_url,
         )
 
     def logout(self, session: Session) -> None:
