@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kite-cli-login"
+description = "Unofficial: log in to Zerodha Kite the way kite-cli does, for use with the official kiteconnect library"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES"]
+authors = [{ name = "Volrix" }]
+keywords = ["zerodha", "kite", "kiteconnect", "kite-cli", "login", "totp"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Office/Business :: Financial :: Investment", "Typing :: Typed"]
+dependencies = ["requests>=2.28"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+kiteconnect = ["kiteconnect>=5"]
+
+[project.urls]
+Homepage = "https://github.com/volrixqt/kite-cli-login"
+Issues = "https://github.com/volrixqt/kite-cli-login/issues"
+
+[tool.hatch.version]
+path = "src/kite_cli_login/__init__.py"
+
+[tool.ruff]
+line-length = 120
